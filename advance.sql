@@ -40,6 +40,24 @@ order by
 -- 3. Biggest suppliers (products, suppliers)
 -- For products that are not discontinued, show each supplier's name, number of products, average list price (2 decimals) and total stock. Keep suppliers with at least 22 products. Sort by number of products, then average price, both highest first.
 -- Expected: 9 rows
+select
+    s.supplier_name,
+    COUNT(p.product_id) as product_count,
+    AVG(p.list_price) as average_list_price,
+    SUM(p.stock_quantity) as total_stock
+from
+    products p
+    join suppliers s on p.supplier_id = s.supplier_id
+where
+    NOT p.is_discontinued
+group by
+    s.supplier_name
+having
+    product_count >= 22
+order by
+    product_count DESC,
+    average_list_price DESC;
+
 -- 4. Busiest stores (orders, stores)
 -- For delivered orders placed in 2025, show each store's name, number of orders and number of different customers. Keep stores with more than 790 orders, busiest first.
 -- Expected: 10 rows
