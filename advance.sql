@@ -63,3 +63,46 @@ order by
 -- Expected: 10 rows
 -- 5. Top categories, a bit harder (orders, order_items, products, categories)
 -- For delivered orders placed in 2025, show each category's name, number of different orders, units sold and revenue. Keep categories with revenue above 5,000,000, highest first.
+select
+    product_name,
+    list_price
+from
+    products
+where
+    list_price > (
+        select
+            AVG(list_price)
+        from
+            products
+    )
+order by
+    list_price DESC;
+
+select
+    customer_id,
+    first_name,
+    city
+from
+    customers c
+where
+    country_id in (
+        select
+            country_id
+        from
+            countries
+        where
+            region = 'Asia'
+    );
+
+SELECT
+    ROUND(AVG(order_count), 2) AS avg_orders
+FROM
+    (
+        SELECT
+            customer_id,
+            COUNT(*) AS order_count
+        FROM
+            orders
+        GROUP BY
+            customer_id
+    ) AS per_customer;
